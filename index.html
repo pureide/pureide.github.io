@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PureIDE Cloud · 官方最新直连入口导航</title>
+  <script>
+    (function() {
+      try {
+        var sp = new URLSearchParams(location.search);
+        var qt = (sp.get('theme') || '').toLowerCase();
+        if (qt === 'light' || qt === 'dark' || qt === 'system') localStorage.setItem('pureide_theme', qt);
+        var pref = localStorage.getItem('pureide_theme') || 'system';
+        if (pref !== 'light' && pref !== 'dark' && pref !== 'system') pref = 'system';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var eff = pref === 'system' ? (sysDark ? 'dark' : 'light') : pref;
+        document.documentElement.setAttribute('data-theme', eff);
+        document.documentElement.setAttribute('data-theme-pref', pref);
+        document.documentElement.style.colorScheme = eff;
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc; --box: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #64748b;
+      --tag-fg: #047857; --beta-bg: #eff6ff; --beta-fg: #1d4ed8; --beta-bd: #bfdbfe;
+      --foot-bd: #e2e8f0; --seg-bg: #f1f5f9;
+    }
+    html[data-theme="dark"] {
+      --bg: #090a0f; --box: #11131c; --border: #262b3d; --text: #f3f4f6; --muted: #9ca3af;
+      --tag-fg: #34d399; --beta-bg: #171a26; --beta-fg: #93c5fd; --beta-bd: #2e364f;
+      --foot-bd: #23283a; --seg-bg: #171a26;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .box {
+      max-width: 520px; width: 100%; background: var(--box); border: 1px solid var(--border);
+      border-radius: 16px; padding: 30px 28px; box-shadow: 0 18px 48px rgba(15,23,42,.12);
+    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tag {
+      display: inline-block; font-size: 11.5px; font-weight: 600; color: var(--tag-fg);
+      background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.38);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .theme-seg {
+      display: inline-flex; align-items: center; padding: 2px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--seg-bg); gap: 2px;
+    }
+    .theme-seg button {
+      border: none; background: transparent; color: var(--muted); font-size: 11.5px;
+      font-weight: 500; padding: 3px 7px; border-radius: 5px; cursor: pointer;
+    }
+    .theme-seg button.active { background: var(--box); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    h1 { font-size: 1.32rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+    p { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .btn {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      padding: 12px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      margin-bottom: 10px; transition: opacity .15s;
+    }
+    .btn:hover { opacity: .92; }
+    .btn-main { background: #2563eb; color: #fff; border: 1px solid #3b82f6; }
+    .btn-beta { background: var(--beta-bg); color: var(--beta-fg); border: 1px solid var(--beta-bd); }
+    .foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--foot-bd); font-size: 12px; color: var(--muted); line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top-row">
+      <span class="tag">实时在线 · Apple Silicon 原生云端研发平台</span>
+      <div class="theme-seg" role="group" aria-label="界面主题模式">
+        <button type="button" id="themeBtn_system" onclick="setThemePref('system')">随系统</button>
+        <button type="button" id="themeBtn_light" onclick="setThemePref('light')">浅色</button>
+        <button type="button" id="themeBtn_dark" onclick="setThemePref('dark')">深色</button>
+      </div>
+    </div>
+    <h1>PureIDE Cloud 官方永久入口</h1>
+    <p>国内浏览器免配置直连完整版云端 VS Code 与原生终端 AI 编程工程环境（独占 20GB 加密持久化存储卷，免海外信用卡与环境受限困扰）。建议收藏本永久导航页防失联。</p>
+    <a class="btn btn-main" id="storeLink" href="https://pureide.com/">进入 PureIDE 官方网站与控制台 →</a>
+    <a class="btn btn-beta" id="betaLink" href="https://pureide.com/beta">申领先锋内测算力体验包 (/beta) →</a>
+    <div class="foot">
+      已开通用户提示：若遇局部地区运营商网络波动，可直接打开开通邮件中附带的备用工作空间直达书签连接同一 20GB 工作空间，代码与运行状态零中断。<br>
+      技术支持邮箱：support@pureide.com
+    </div>
+  </div>
+  <script>
+    // Preserve ?ref= referral attribution automatically across jump page
+    (function() {
+      const sp = new URLSearchParams(location.search);
+      const ref = sp.get('ref');
+      if (ref) {
+        const q = '?ref=' + encodeURIComponent(ref);
+        document.getElementById('storeLink').href = 'https://pureide.com/' + q;
+        document.getElementById('betaLink').href = 'https://pureide.com/beta' + q;
+      }
+    })();
+    (function initThemeSwitcher() {
+      function apply(pref) {
+        pref = (pref === 'light' || pref === 'dark' || pref === 'system') ? pref : 'system';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var eff = pref === 'system' ? (sysDark ? 'dark' : 'light') : pref;
+        document.documentElement.setAttribute('data-theme', eff);
+        document.documentElement.setAttribute('data-theme-pref', pref);
+        document.documentElement.style.colorScheme = eff;
+        try { localStorage.setItem('pureide_theme', pref); } catch (_) {}
+        ['system', 'light', 'dark'].forEach(function(k) {
+          var b = document.getElementById('themeBtn_' + k);
+          if (b) b.classList.toggle('active', pref === k);
+        });
+      }
+      window.setThemePref = apply;
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var fn = function() { if ((localStorage.getItem('pureide_theme') || 'system') === 'system') apply('system'); };
+        if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn);
+      }
+      apply(localStorage.getItem('pureide_theme') || 'system');
+    })();
+  </script>
+</body>
+</html>
