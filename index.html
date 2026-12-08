@@ -81,23 +81,25 @@
     </div>
     <h1>PureIDE Cloud 官方永久入口</h1>
     <p>国内浏览器免配置直连完整版云端 VS Code 与原生终端 AI 编程工程环境（独占 20GB 加密持久化存储卷，免海外信用卡与环境受限困扰）。建议收藏本永久导航页防失联。</p>
-    <a class="btn btn-main" id="storeLink" href="https://pureide.com/">进入 PureIDE 官方网站与控制台 →</a>
-    <a class="btn btn-beta" id="betaLink" href="https://pureide.com/beta">申领先锋内测算力体验包 (/beta) →</a>
+    <a class="btn btn-main" id="storeLink" href="https://pureide.com/?s=gh_io">进入 PureIDE 官方网站与控制台 →</a>
+    <a class="btn btn-beta" id="betaLink" href="https://pureide.com/beta?s=gh_io">申领先锋内测算力体验包 (/beta) →</a>
     <div class="foot">
       已开通用户提示：若遇局部地区运营商网络波动，可直接打开开通邮件中附带的备用工作空间直达书签连接同一 20GB 工作空间，代码与运行状态零中断。<br>
       技术支持邮箱：support@pureide.com
     </div>
   </div>
   <script>
-    // Preserve ?ref= referral attribution automatically across jump page
+    // Preserve ?ref= and ?s= attribution automatically across jump page
     (function() {
       const sp = new URLSearchParams(location.search);
+      const out = new URLSearchParams();
       const ref = sp.get('ref');
-      if (ref) {
-        const q = '?ref=' + encodeURIComponent(ref);
-        document.getElementById('storeLink').href = 'https://pureide.com/' + q;
-        document.getElementById('betaLink').href = 'https://pureide.com/beta' + q;
-      }
+      const s = sp.get('s') || sp.get('utm_source') || 'gh_io';
+      if (ref) out.set('ref', ref);
+      out.set('s', s);
+      const q = '?' + out.toString();
+      document.getElementById('storeLink').href = 'https://pureide.com/' + q;
+      document.getElementById('betaLink').href = 'https://pureide.com/beta' + q;
     })();
     (function initThemeSwitcher() {
       function apply(pref) {
